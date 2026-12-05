@@ -179,6 +179,7 @@
   }
 }
 </script>
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -271,6 +272,7 @@
     <textarea id="c-msg" placeholder="Tell us a little about what's on your heart or what you're looking for..." required></textarea>
    </div>
    <p id="contact-err" style="display:none;color:#c0392b;font-size:14px;margin-bottom:10px;" role="alert"></p>
+   <div class="h-captcha" data-sitekey="69b2de82-7c22-4b24-a120-a058808ea1e8" style="margin-bottom:14px"></div>
    <button type="button" class="btn btn-primary form-submit">Send Message</button>
    <p class="form-privacy">We respect your privacy and will never share your information.</p>
    <p style="font-size:12.5px;color:var(--gray);margin-top:10px;line-height:1.5;">Note: Billy and Rebecca are not licensed counselors. If you or someone you know is in crisis, please contact a licensed professional or call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline).</p>
@@ -452,6 +454,8 @@ document.querySelector('.form-submit').addEventListener('click', function() {
   errEl.style.display = 'none'; errEl.textContent = '';
   if (!fname || !email || !subject || !msg) { errEl.textContent = 'Please fill in all required fields.'; errEl.style.display = 'block'; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = 'Please enter a valid email address.'; errEl.style.display = 'block'; return; }
+  var htoken = document.querySelector('[name="h-captcha-response"]') ? document.querySelector('[name="h-captcha-response"]').value : '';
+  if (!htoken) { errEl.textContent = 'Please complete the captcha.'; errEl.style.display = 'block'; return; }
   btn.textContent = 'Sending...'; btn.disabled = true;
   fetch('https://api.web3forms.com/submit', {
     method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -462,12 +466,13 @@ document.querySelector('.form-submit').addEventListener('click', function() {
       email: email,
       reason: subject,
       message: msg,
+      'h-captcha-response': htoken,
       botcheck: document.querySelector('[name="botcheck"]') ? document.querySelector('[name="botcheck"]').checked : false})
   }).then(function(r){return r.json()}).then(function(j){
     if (j.success) showSuccess(btn, '<strong>Message sent!</strong><br>Thank you for reaching out. We\'ll be in touch soon.');
-    else { btn.textContent='Send Message'; btn.disabled=false; errEl.textContent='Something went wrong. Please try again or email info@enspireglobal.org.'; errEl.style.display='block'; }
+    else { btn.textContent='Send Message'; btn.disabled=false; if(window.hcaptcha)hcaptcha.reset(); errEl.textContent='Something went wrong. Please try again or email info@enspireglobal.org.'; errEl.style.display='block'; }
   }).catch(function(){
-    btn.textContent='Send Message'; btn.disabled=false;
+    btn.textContent='Send Message'; btn.disabled=false; if(window.hcaptcha)hcaptcha.reset();
     errEl.textContent='Something went wrong. Please try again or email info@enspireglobal.org.'; errEl.style.display='block';
   });
 });
