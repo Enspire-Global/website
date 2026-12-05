@@ -201,6 +201,25 @@
 @media(min-width:769px){
  .reach-bg{background-attachment:fixed}
 }
+
+/* WIF CARD ACCENT BORDERS */
+.wif-card{border-left-width:4px}
+
+/* STICKY GIVE BAR — mobile only */
+.give-bar{display:none}
+@media(max-width:768px){
+ body{padding-bottom:68px}
+ .give-bar{
+  display:flex;position:fixed;bottom:0;left:0;right:0;z-index:998;
+  background:var(--dark);padding:12px 20px;
+  align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 -2px 16px rgba(26,43,60,.25);
+  transform:translateY(100%);transition:transform .3s ease;
+ }
+ .give-bar.visible{transform:translateY(0)}
+ .give-bar p{color:rgba(255,255,255,.72);font-size:13px;margin:0;line-height:1.3}
+ .give-bar .btn{white-space:nowrap;flex-shrink:0;padding:10px 20px;font-size:14px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -300,7 +319,7 @@
    <h2 id="wif-h">Who is Enspire Global for?</h2>
   </div>
   <div class="wif-grid">
-   <div class="wif-card">
+   <div class="wif-card" style="border-left-color:#0E8BC4">
     <div class="wif-icon" style="background:rgba(14,139,196,.1)">
      <svg viewBox="0 0 24 24" fill="none" stroke="#0E8BC4" stroke-width="1.8" stroke-linecap="round" width="26" height="26"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
     </div>
@@ -308,7 +327,7 @@
     <p>Whether you or your marriage is struggling, drifting, or you simply want to go deeper — Billy and Rebecca offer personal coaching for couples, men, and women.</p>
     <a href="/what-we-do#coaching-request">Request Coaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></a>
    </div>
-   <div class="wif-card">
+   <div class="wif-card" style="border-left-color:#8aaa20">
     <div class="wif-icon" style="background:rgba(171,206,48,.12)">
      <svg viewBox="0 0 24 24" fill="none" stroke="#8aaa20" stroke-width="1.8" stroke-linecap="round" width="26" height="26"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
     </div>
@@ -316,7 +335,7 @@
     <p>Billy and Rebecca speak at conferences, lead retreats, and host date nights — coming alongside churches of all sizes to strengthen the families in their congregation.</p>
     <a href="/what-we-do#church-invite">Invite Us to Your Church <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></a>
    </div>
-   <div class="wif-card">
+   <div class="wif-card" style="border-left-color:#FD8D04">
     <div class="wif-icon" style="background:rgba(253,141,4,.1)">
      <svg viewBox="0 0 24 24" fill="none" stroke="#FD8D04" stroke-width="1.8" stroke-linecap="round" width="26" height="26"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
     </div>
@@ -324,7 +343,7 @@
     <p>Every coaching session, marriage event, and international trip is made possible by people who believe this work matters. Your gift — any size — makes a real difference.</p>
     <a href="/give">Give a Gift <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></a>
    </div>
-   <div class="wif-card">
+   <div class="wif-card" style="border-left-color:#6C46B4">
     <div class="wif-icon" style="background:rgba(108,70,180,.1)">
      <svg viewBox="0 0 24 24" fill="none" stroke="#6C46B4" stroke-width="1.8" stroke-linecap="round" width="26" height="26"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
     </div>
@@ -637,6 +656,12 @@
  </div>
 </footer>
 
+<!-- STICKY GIVE BAR (mobile only) -->
+<div class="give-bar" id="give-bar" aria-label="Support Enspire Global">
+ <p>Your gift changes lives.</p>
+ <a href="https://give.globalservicenetwork.org/giftcart/give.aspx?desig=51023003" class="btn btn-give" target="_blank" rel="noopener noreferrer">Give Now</a>
+</div>
+
 <script>
 document.querySelectorAll('.mob-nav a').forEach(l=>l.addEventListener('click',()=>{document.getElementById('mn').classList.remove('open');document.querySelector('.nav-burger').setAttribute('aria-expanded','false');}));
 </script>
@@ -675,6 +700,29 @@ document.querySelector('.fsub').addEventListener('click', function() {
 
 </script>
 <script>
+(function(){
+ // Sticky give bar — appears after hero, hides near the give section and footer
+ var bar=document.getElementById('give-bar');
+ if(bar){
+  var hero=document.querySelector('.hero');
+  var giveSection=document.getElementById('give');
+  var footer=document.querySelector('.footer');
+  function checkBar(){
+   var sy=window.scrollY;
+   var wh=window.innerHeight;
+   var heroH=hero?hero.offsetHeight:400;
+   var giveTop=giveSection?giveSection.getBoundingClientRect().top+sy:Infinity;
+   var footerTop=footer?footer.getBoundingClientRect().top+sy:Infinity;
+   var pastHero=sy>heroH*0.6;
+   var nearGive=(sy+wh)>giveTop+80;
+   var nearFooter=(sy+wh)>footerTop+80;
+   if(pastHero&&!nearGive&&!nearFooter){bar.classList.add('visible')}
+   else{bar.classList.remove('visible')}
+  }
+  window.addEventListener('scroll',checkBar,{passive:true});
+  checkBar();
+ }
+})();
 (function(){
  // Scroll-triggered fade-up animations
  var sel='section .eyebrow,section h2,section h3,.pcard,.fstat,.meet-card,.mcard,.partner-card,.give-card,.country-card,.gallery-item,.offer-box,.svc-text,.signup,.prayer-in>*,.mission-strip-inner';
