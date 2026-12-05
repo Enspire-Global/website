@@ -264,7 +264,7 @@
   ]
 }
 </script>
-<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -569,7 +569,7 @@
      <label for="t-consent">You may use my name publicly with this testimony. (Uncheck to share initials only.)</label>
     </div>
 
-    <div class="h-captcha" data-sitekey="4200ee2e-c2e4-4c50-a096-d9b4ee00bfb4" style="margin-bottom:14px"></div>
+    <div class="h-captcha" data-captcha="true" style="margin-bottom:14px"></div>
     <button type="submit" class="btn btn-primary fsub">Submit My Testimony</button>
     <div class="tform-msg" id="tform-msg">Thank you — we received your testimony and will review it soon.</div>
     <p class="fpriv">Submissions are reviewed before being added to the site.</p>
@@ -772,7 +772,7 @@ document.querySelector('.fsub').addEventListener('click', function() {
   e.preventDefault();
   var btn=form.querySelector('button[type=submit]');
   var msg=document.getElementById('tform-msg');
-  var htoken=form.querySelector('[name="h-captcha-response"]')?form.querySelector('[name="h-captcha-response"]').value:'';
+  var htoken=form.querySelector('textarea[name="h-captcha-response"]')?form.querySelector('textarea[name="h-captcha-response"]').value:'';
   if(!htoken){alert('Please complete the captcha.');return;}
   btn.disabled=true; btn.textContent='Sending…';
   var data=new FormData(form);
@@ -781,15 +781,13 @@ document.querySelector('.fsub').addEventListener('click', function() {
    .then(function(res){
     if(res.success){
      form.reset();
-     if(window.hcaptcha)hcaptcha.reset();
      msg.style.display='block';
      btn.style.display='none';
     } else {
      btn.disabled=false; btn.textContent='Submit My Testimony';
-     if(window.hcaptcha)hcaptcha.reset();
     }
    })
-   .catch(function(){btn.disabled=false; btn.textContent='Submit My Testimony'; if(window.hcaptcha)hcaptcha.reset();});
+   .catch(function(){btn.disabled=false; btn.textContent='Submit My Testimony';});
  });
 })();
 </script>
